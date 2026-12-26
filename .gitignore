@@ -1,0 +1,11 @@
+# Build outputs and release archives (attached to GitHub Releases instead)
+/*.exe
+/*.zip
+/*.7z
+
+# Temporary directories created by isolated tests
+/tests/run-*/
+/tests/tray-test-*/
+/tests/exe-test-*/
+/tests/PokeCatch-launcher-test-*/
+*.log
