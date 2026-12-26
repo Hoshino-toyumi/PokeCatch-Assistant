@@ -19,11 +19,11 @@ Windows 10/11 下的 PokeCatch 挂机辅助工具：独立浏览器目录、系�
 
 | Release 附件 | 说明 |
 | --- | --- |
-| `PokeCatch挂机.exe` | Windows 可执行程序，下载后直接运行 |
-| `PokeCatch挂机助手-1.2.4-源码.zip` | 与 v1.2.4 标签一致的完整源码归档，包含构建脚本、使用说明和测试 |
+| `PokeCatch.exe`（中文显示标签 `PokeCatch挂机.exe`） | Windows 可执行程序，下载后直接运行 |
+| `PokeCatch-Assistant-1.2.4-source.zip`（中文显示标签 `PokeCatch挂机助手-1.2.4-源码.zip`） | 与 v1.2.4 标签一致的完整源码归档，包含构建脚本、使用说明和测试 |
 | `SHA256SUMS.txt` | 上述附件的 SHA-256 校验值 |
 
-`PokeCatch挂机.exe` 由本仓库的 `Launcher.cs`、`payload.ps1` 和 `build.ps1` 编译生成；源码归档是文件本体，不是 README 内的代码片段或内嵌数据。
+GitHub 会过滤 Release 附件文件名中的非 ASCII 字符，因此附件本体使用上面的 ASCII 文件名，并在 Release 中设置了中文显示标签。`PokeCatch.exe` 就是原始构建产物 `PokeCatch挂机.exe`，内容逐字节一致；它由本仓库的 `Launcher.cs`、`payload.ps1` 和 `build.ps1` 编译生成。源码归档是完整文件本体，不是 README 内的代码片段或内嵌数据。
 
 ## 从旧版切换
 
@@ -60,7 +60,7 @@ powershell.exe -STA -NoProfile -ExecutionPolicy Bypass -File .\tests\tray.ps1
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tests\packaged-instance.ps1 -Exe .\PokeCatch挂机.exe
 ```
 
-测试使用临时数据目录，不操作当前挂机会话。构建生成的 `PokeCatch挂机.exe` 和源码压缩包不提交进 Git，而是作为 Release 附件上传。
+测试使用临时数据目录，不操作当前挂机会话。构建生成的 `PokeCatch挂机.exe` 和源码压缩包不提交进 Git，而是以 `PokeCatch.exe`、`PokeCatch-Assistant-1.2.4-source.zip` 的文件名作为 Release 附件上传。
 
 ## 项目结构
 
@@ -78,8 +78,8 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tests\packaged-instanc
 下载后可在 PowerShell 中计算并核对附件哈希：
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\PokeCatch挂机.exe
-Get-FileHash -Algorithm SHA256 .\PokeCatch挂机助手-1.2.4-源码.zip
+Get-FileHash -Algorithm SHA256 .\PokeCatch.exe
+Get-FileHash -Algorithm SHA256 .\PokeCatch-Assistant-1.2.4-source.zip
 ```
 
 校验值以 Release 中的 `SHA256SUMS.txt` 为准。
